@@ -15,7 +15,6 @@ namespace ConsoleAppQuartz
 
             Console.WriteLine("Corriendo:" + string.Join(",", args));
 
-
             builder.Services.AddQuartz(q =>
             {
                 q.UseDefaultThreadPool(thr =>
@@ -27,22 +26,12 @@ namespace ConsoleAppQuartz
 
                 q.AddJob<MyJob>(opts => opts.WithIdentity(jobKey));
 
-                // Programa el job para que corra cada minuto
+                // Programa el job para que corra cada 30 segundos
                 q.AddTrigger(opts => opts
                     .ForJob(jobKey)
                     .WithIdentity("MiJob-trigger")
                     .WithCronSchedule("0,30 * * ? * * *") // cada 30 segundos
                 );
-
-                //var jobKey2 = new JobKey("MiJob2");
-                //q.AddJob<MyJob2>(opts => opts.WithIdentity(jobKey2));
-
-                //// Programa el job para que corra cada minuto
-                //q.AddTrigger(opts => opts
-                //    .ForJob(jobKey2)
-                //    .WithIdentity("MiJob-trigger2")
-                //    .WithCronSchedule("* * * ? * * *") // cada segundo
-                //);
 
             });
 
@@ -52,6 +41,7 @@ namespace ConsoleAppQuartz
             var app = builder.Build();
 
             AppDomain.CurrentDomain.ProcessExit += (s,e) =>{
+                //Evenyo al cerrar terminal
                 //File.WriteAllText("C:\\log.txt", "Exit:" + DateTime.Now.ToString());
             } ;
 
