@@ -1,9 +1,10 @@
 ﻿using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Quartz;
 using ConsoleAppQuartz.JobsCore;
 using Infrastructure.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Configuration;
 
 namespace ConsoleAppQuartz
 {
@@ -36,7 +37,11 @@ namespace ConsoleAppQuartz
             });
 
             builder.Services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
-            builder.Services.AddDbContextFactory<BatchContext>();
+
+            builder.Services.AddDbContextFactory<BatchContext>(options =>
+            {
+                options.UseSqlServer(ConfigurationManager.ConnectionStrings["defaultConnection"].ConnectionString);
+            });
 
             var app = builder.Build();
 

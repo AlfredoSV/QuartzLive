@@ -1,4 +1,5 @@
 using Infrastructure.Models;
+using Microsoft.EntityFrameworkCore;
 using MonitorMvc.Hubs;
 
 namespace MonitorMvc
@@ -12,7 +13,10 @@ namespace MonitorMvc
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddSignalR();
-            builder.Services.AddDbContextFactory<BatchContext>();
+            builder.Services.AddDbContextFactory<BatchContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("defaultConnection"));
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
